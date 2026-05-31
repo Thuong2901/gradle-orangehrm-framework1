@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+
+<suite name="OrangeHRM-UI Automation Testing" verbose="1">
+    <listeners>
+        <listener class-name="core.MethodListener"></listener>
+        <listener class-name="jiraConfigs.JiraListener"></listener>
+    </listeners>
+    <parameter name="server" value="Dev"></parameter>
+
+    <test name="Run on FIREFOX browser">
+        <parameter name="browser" value="Firefox"/>
+        <classes>
+            <class name="com.orangeHRM.Level_26_Environment"></class>
+        </classes>
+    </test>
+
+</suite>

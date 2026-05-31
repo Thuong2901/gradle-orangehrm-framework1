@@ -50,11 +50,32 @@ test {
     }
 
     systemProperty "file.encoding","utf-8"
+    systemProperty 'env' ,System.getProperty('env','dev')
 
     reports {
         html {
             required = true
             outputLocation = layout.buildDirectory.dir("custom-reports/tests")
+        }
+    }
+
+    tasks.register("envDev",Test){
+        description = "Run on Develop environment"
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        useTestNG(){
+            suites 'src/test/resources/RunOrangeDev.xml'
+            outputDirectory = file("$projectDir/test-output")
+        }
+    }
+
+    tasks.register("envTest",Test){
+        description = "Run on Test environment"
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        useTestNG(){
+            suites 'src/test/resources/RunOrangeTest.xml'
+            outputDirectory = file("$projectDir/test-output")
         }
     }
 
@@ -64,7 +85,7 @@ test {
         classpath = sourceSets.test.runtimeClasspath
         useTestNG(){
             suites 'src/test/resources/orangehrm.xml'
-            includeGroups 'employee'
+            outputDirectory = file("$projectDir/test-output")
         }
     }
 }
